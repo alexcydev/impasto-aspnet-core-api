@@ -7,6 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews(opciones =>
 {
     opciones.Filters.Add<FiltroSesion>();
+    opciones.Filters.Add<FiltroExcepciones>();
+
 });
 
 builder.Services.AddDistributedMemoryCache();
@@ -24,6 +26,15 @@ builder.Services.AddHttpClient<IServicioAutenticacion, ServicioAutenticacion>(cl
 {
     cliente.BaseAddress = new Uri(urlApi);
 });
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddTransient<ManejadorToken>();
+
+builder.Services.AddHttpClient<IServicioProductos, ServicioProductos>(cliente =>
+{
+    cliente.BaseAddress = new Uri(urlApi);
+})
+.AddHttpMessageHandler<ManejadorToken>();
 
 var app = builder.Build();
 
