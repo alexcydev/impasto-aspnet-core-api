@@ -189,3 +189,13 @@ BEGIN
     WHERE IdProducto = @IdProducto;
 END
 GO
+
+DECLARE @total INT;
+GO
+
+EXEC usp_ListarProductos @Pagina = 1, @TamanioPagina = 5, @TotalRegistros = @total OUTPUT;
+SELECT @total AS Total;
+GO
+
+EXEC usp_ObtenerProducto 1;
+EXEC usp_InsertarProducto 1, NULL, N'Pizza Test', NULL, 10, 5;
