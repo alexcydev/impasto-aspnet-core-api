@@ -191,8 +191,6 @@ END
 GO
 
 DECLARE @total INT;
-GO
-
 EXEC usp_ListarProductos @Pagina = 1, @TamanioPagina = 5, @TotalRegistros = @total OUTPUT;
 SELECT @total AS Total;
 GO
