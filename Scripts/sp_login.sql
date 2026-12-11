@@ -15,3 +15,6 @@ BEGIN
       AND Estado = 1;
 END
 GO
+
+EXEC usp_ValidarLogin 'cajero1', N'Caja123*';
+EXEC usp_ValidarLogin 'cajero1', N'incorrecta';
