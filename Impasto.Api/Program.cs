@@ -11,6 +11,7 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();
 builder.Services.AddScoped<IServicioToken, ServicioToken>();
+builder.Services.AddScoped<IProductoRepositorio, ProductoRepositorio>();
 
 var claveJwt = builder.Configuration["Jwt:Key"];
 if (string.IsNullOrWhiteSpace(claveJwt))
