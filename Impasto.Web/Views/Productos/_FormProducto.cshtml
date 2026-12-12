@@ -1,0 +1,68 @@
+﻿@model Impasto.Web.Models.ProductoFormViewModel
+
+<form asp-action="@(Model.IdProducto == 0 ? "Crear" : "Editar")" method="post">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <input type="hidden" asp-for="IdProducto" />
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="IdCategoria" class="form-label"></label>
+            <select asp-for="IdCategoria" class="form-select">
+                <option value="0">Seleccione...</option>
+                @foreach (var categoria in Model.Categorias)
+                {
+                    <option value="@categoria.IdCategoria" data-tiene-tamanio="@categoria.TieneTamanio.ToString().ToLowerInvariant()">@categoria.Nombre</option>
+                }
+            </select>
+            <span asp-validation-for="IdCategoria" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6" id="grupoTamanio">
+            <label asp-for="IdTamanio" class="form-label"></label>
+            <select asp-for="IdTamanio" class="form-select">
+                <option value="">Seleccione...</option>
+                @foreach (var tamanio in Model.Tamanios)
+                {
+                    <option value="@tamanio.IdTamanio">@tamanio.Nombre</option>
+                }
+            </select>
+            <span asp-validation-for="IdTamanio" class="text-danger"></span>
+        </div>
+
+        <div class="col-12">
+            <label asp-for="Nombre" class="form-label"></label>
+            <input asp-for="Nombre" class="form-control" />
+            <span asp-validation-for="Nombre" class="text-danger"></span>
+        </div>
+
+        <div class="col-12">
+            <label asp-for="Descripcion" class="form-label"></label>
+            <textarea asp-for="Descripcion" class="form-control" rows="2"></textarea>
+            <span asp-validation-for="Descripcion" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="Precio" class="form-label"></label>
+            <input asp-for="Precio" type="number" step="0.01" min="0.01" class="form-control" />
+            <span asp-validation-for="Precio" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="Stock" class="form-label"></label>
+            <input asp-for="Stock" type="number" step="1" min="0" class="form-control" />
+            <span asp-validation-for="Stock" class="text-danger"></span>
+        </div>
+
+        <div class="col-12">
+            <div class="form-check">
+                <input asp-for="Estado" class="form-check-input" />
+                <label asp-for="Estado" class="form-check-label"></label>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</form>

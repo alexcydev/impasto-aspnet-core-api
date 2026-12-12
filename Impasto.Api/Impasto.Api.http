@@ -1,4 +1,5 @@
 @host =  http://localhost:5290
+@token = tu-token-aqui 
 
 POST {{host}}/api/auth/login
 Content-Type: application/json
@@ -26,4 +27,120 @@ Content-Type: application/json
 {
   "nombreUsuario": "",
   "clave": ""
+}
+
+##########
+
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "nombreUsuario": "cajero1",
+  "clave": "Caja123*"
+}
+
+###
+
+GET {{host}}/api/productos?pagina=1&tamanioPagina=5
+Authorization: Bearer {{token}}
+
+###
+
+GET {{host}}/api/productos?nombre=pepperoni&estado=true
+Authorization: Bearer {{token}}
+
+###
+
+GET {{host}}/api/productos
+###
+
+GET {{host}}/api/productos/1
+Authorization: Bearer {{token}}
+
+###
+
+GET {{host}}/api/productos/9999
+Authorization: Bearer {{token}}
+
+###
+
+GET {{host}}/api/productos/categorias
+Authorization: Bearer {{token}}
+
+###
+
+GET {{host}}/api/productos/tamanios
+Authorization: Bearer {{token}}
+
+###
+
+POST {{host}}/api/productos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idCategoria": 3,
+  "idTamanio": null,
+  "nombre": "Alitas BBQ x12",
+  "descripcion": "Doce alitas con salsa BBQ",
+  "precio": 29.90,
+  "stock": 20,
+  "estado": true
+}
+
+###
+
+POST {{host}}/api/productos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idCategoria": 1,
+  "idTamanio": null,
+  "nombre": "Pizza Test",
+  "precio": 10,
+  "stock": 5,
+  "estado": true
+}
+
+###
+
+POST {{host}}/api/productos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idCategoria": 3,
+  "idTamanio": null,
+  "nombre": "Alitas BBQ x12",
+  "precio": 29.90,
+  "stock": 20,
+  "estado": true
+}
+
+###
+
+PUT {{host}}/api/productos/16
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "idCategoria": 3,
+  "idTamanio": null,
+  "nombre": "Alitas BBQ x12",
+  "descripcion": "Doce alitas con salsa BBQ",
+  "precio": 31.90,
+  "stock": 25,
+  "estado": true
+}
+
+###
+
+PATCH {{host}}/api/productos/16/estado
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "estado": false
 }

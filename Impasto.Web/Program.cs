@@ -1,5 +1,7 @@
 using Impasto.Web.Filtros;
 using Impasto.Web.Servicios;
+using System.Globalization;
+using Microsoft.AspNetCore.Localization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,6 +9,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews(opciones =>
 {
     opciones.Filters.Add<FiltroSesion>();
+    opciones.Filters.Add<FiltroExcepciones>();
+
 });
 
 builder.Services.AddDistributedMemoryCache();
@@ -25,6 +29,15 @@ builder.Services.AddHttpClient<IServicioAutenticacion, ServicioAutenticacion>(cl
     cliente.BaseAddress = new Uri(urlApi);
 });
 
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddTransient<ManejadorToken>();
+
+builder.Services.AddHttpClient<IServicioProductos, ServicioProductos>(cliente =>
+{
+    cliente.BaseAddress = new Uri(urlApi);
+})
+.AddHttpMessageHandler<ManejadorToken>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -36,6 +49,15 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+var culturaPeru = new CultureInfo("es-PE");
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(culturaPeru),
+    SupportedCultures = new List<CultureInfo> { culturaPeru },
+    SupportedUICultures = new List<CultureInfo> { culturaPeru }
+});
+
 app.UseRouting();
 
 app.UseSession(); //    
