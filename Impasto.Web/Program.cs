@@ -38,6 +38,12 @@ builder.Services.AddHttpClient<IServicioProductos, ServicioProductos>(cliente =>
 })
 .AddHttpMessageHandler<ManejadorToken>();
 
+builder.Services.AddHttpClient<IServicioPromociones, ServicioPromociones>(cliente =>
+{
+    cliente.BaseAddress = new Uri(urlApi);
+})
+.AddHttpMessageHandler<ManejadorToken>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
