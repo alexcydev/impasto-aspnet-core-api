@@ -1,0 +1,78 @@
+@using System.Globalization
+@model Impasto.Web.Models.BoletaViewModel
+@{
+    ViewData["Title"] = "Boleta " + Model.NumeroBoleta;
+    var cultura = CultureInfo.InvariantCulture;
+}
+
+<style>
+    @@media print {
+        nav, footer, .no-imprimir { display: none !important; }
+        body { background: #fff !important; color: #000 !important; }
+        .boleta { border: none !important; box-shadow: none !important; background: #fff !important; color: #000 !important; }
+        .boleta * { color: #000 !important; border-color: #000 !important; }
+    }
+</style>
+
+<div class="boleta card shadow-sm mx-auto" style="max-width: 520px;">
+    <div class="card-body">
+        <div class="text-center mb-3">
+            <h1 class="h3 mb-0">Impasto</h1>
+            <div class="text-muted">Pizzería</div>
+            <div class="fw-bold mt-2">BOLETA DE VENTA</div>
+            <div class="fw-bold">@Model.NumeroBoleta</div>
+        </div>
+
+        <div class="small mb-3">
+            <div><strong>Fecha:</strong> @Model.FechaVenta.ToString("dd/MM/yyyy HH:mm", cultura)</div>
+            <div><strong>Cliente:</strong> @Model.Nombres @Model.Apellidos</div>
+            <div><strong>DNI:</strong> @Model.Dni</div>
+            <div><strong>Atención:</strong> @Model.TipoAtencion</div>
+            <div><strong>Cajero:</strong> @Model.Cajero</div>
+        </div>
+
+        <table class="table table-sm">
+            <thead>
+                <tr>
+                    <th>Cant.</th>
+                    <th>Producto</th>
+                    <th class="text-end">P. unit.</th>
+                    <th class="text-end">Importe</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var d in Model.Detalle)
+                {
+                    <tr>
+                        <td>@d.Cantidad</td>
+                        <td>@d.NombreCompleto</td>
+                        <td class="text-end">@d.PrecioUnitario.ToString("N2", cultura)</td>
+                        <td class="text-end">@d.Subtotal.ToString("N2", cultura)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-between"><span>Subtotal</span><span>S/ @Model.Subtotal.ToString("N2", cultura)</span></div>
+        <div class="d-flex justify-content-between"><span>IGV (18 %)</span><span>S/ @Model.Igv.ToString("N2", cultura)</span></div>
+        <div class="d-flex justify-content-between fw-bold fs-5"><span>Total</span><span>S/ @Model.Total.ToString("N2", cultura)</span></div>
+
+        <hr />
+
+        <div class="small">
+            <div class="d-flex justify-content-between"><span>Método de pago</span><span>@Model.MetodoPago</span></div>
+            @if (Model.MontoRecibido.HasValue)
+            {
+                <div class="d-flex justify-content-between"><span>Monto recibido</span><span>S/ @Model.MontoRecibido.Value.ToString("N2", cultura)</span></div>
+                <div class="d-flex justify-content-between"><span>Vuelto</span><span>S/ @((Model.Vuelto ?? 0m).ToString("N2", cultura))</span></div>
+            }
+        </div>
+
+        <p class="text-center mt-3 mb-0">¡Gracias por su compra!</p>
+    </div>
+</div>
+
+<div class="text-center mt-3 no-imprimir">
+    <button type="button" class="btn btn-primary" onclick="window.print()">Imprimir boleta</button>
+    <a class="btn btn-outline-secondary" asp-controller="Ventas" asp-action="Nueva">Nueva venta</a>
+</div>
