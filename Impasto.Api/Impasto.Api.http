@@ -1,6 +1,5 @@
 @host =  http://localhost:5290
-@token = tu-token-aqui 
-
+@token = tu-token-aqui
 POST {{host}}/api/auth/login
 Content-Type: application/json
 
@@ -143,4 +142,58 @@ Content-Type: application/json
 
 {
   "estado": false
+}
+
+### ###
+
+GET {{host}}/api/promociones?pagina=1&tamanioPagina=5
+Authorization: Bearer {{token}}
+
+###
+
+GET {{host}}/api/promociones?nombre=amigos
+Authorization: Bearer {{token}}
+
+###
+
+GET {{host}}/api/promociones
+
+###
+
+GET {{host}}/api/promociones/14
+Authorization: Bearer {{token}}
+
+###
+
+GET {{host}}/api/promociones/9999
+Authorization: Bearer {{token}}
+
+###
+
+GET {{host}}/api/promociones/1
+Authorization: Bearer {{token}}
+
+###
+
+PATCH {{host}}/api/promociones/14/estado
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "estado": false
+}
+
+###
+
+GET {{host}}/api/promociones?estado=false
+Authorization: Bearer {{token}}
+
+###
+
+PATCH {{host}}/api/promociones/14/estado
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "estado": true
 }
