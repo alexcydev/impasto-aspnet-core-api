@@ -1,5 +1,7 @@
 using Impasto.Web.Filtros;
 using Impasto.Web.Servicios;
+using System.Globalization;
+using Microsoft.AspNetCore.Localization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -47,6 +49,15 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+var culturaPeru = new CultureInfo("es-PE");
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(culturaPeru),
+    SupportedCultures = new List<CultureInfo> { culturaPeru },
+    SupportedUICultures = new List<CultureInfo> { culturaPeru }
+});
+
 app.UseRouting();
 
 app.UseSession(); //    

@@ -1,0 +1,18 @@
+﻿@model Impasto.Web.Models.ProductoFormViewModel
+
+@{
+    ViewData["Title"] = "Editar producto";
+}
+
+<h1 class="h3 mb-3">Editar producto</h1>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <partial name="_FormProducto" model="Model" />
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/productos.js" asp-append-version="true"></script>
+}
