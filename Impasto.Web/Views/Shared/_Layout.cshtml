@@ -29,6 +29,9 @@
                             <li class="nav-item">
                                 <a class="nav-link" asp-controller="Productos" asp-action="Index">Productos</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Promociones" asp-action="Index">Promociones</a>
+                            </li>
                         </ul>
                         <span class="navbar-text me-3">@Context.Session.GetString("NombreCompleto")</span>
                         <form asp-controller="Cuenta" asp-action="Salir" method="post" class="d-flex">

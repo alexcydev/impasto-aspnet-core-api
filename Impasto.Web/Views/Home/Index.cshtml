@@ -11,7 +11,7 @@
 </div>
 
 <div class="row g-3 justify-content-center">
-    <div class="col-md-4">
+    <div class="col-md-6 col-lg-3">
         <div class="card h-100 shadow-sm">
             <div class="card-body text-center">
                 <h2 class="h5">Nueva venta</h2>
@@ -20,7 +20,7 @@
             </div>
         </div>
     </div>
-    <div class="col-md-4">
+    <div class="col-md-6 col-lg-3">
         <div class="card h-100 shadow-sm">
             <div class="card-body text-center">
                 <h2 class="h5">Historial de ventas</h2>
@@ -29,12 +29,21 @@
             </div>
         </div>
     </div>
-    <div class="col-md-4">
+    <div class="col-md-6 col-lg-3">
         <div class="card h-100 shadow-sm">
             <div class="card-body text-center">
                 <h2 class="h5">Productos</h2>
                 <p class="text-muted">Administrar el catálogo.</p>
                 <a asp-controller="Productos" asp-action="Index" class="btn btn-primary">Ir a productos</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <h2 class="h5">Promociones</h2>
+                <p class="text-muted">Consultar combos y stock.</p>
+                <a asp-controller="Promociones" asp-action="Index" class="btn btn-primary">Ir a promociones</a>
             </div>
         </div>
     </div>
