@@ -15,6 +15,8 @@ builder.Services.AddScoped<IProductoRepositorio, ProductoRepositorio>();
 
 builder.Services.AddScoped<IVentaRepositorio, VentaRepositorio>();
 builder.Services.AddScoped<IPromocionRepositorio, PromocionRepositorio>();
+builder.Services.AddScoped<IHistorialVentasRepositorio,
+    HistorialVentasRepositorio>();
 
 var claveJwt = builder.Configuration["Jwt:Key"];
 if (string.IsNullOrWhiteSpace(claveJwt))

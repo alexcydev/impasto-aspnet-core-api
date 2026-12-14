@@ -1,0 +1,196 @@
+@model Impasto.Web.Models.HistorialVenta
+
+@{
+    ViewData["Title"] = "Detalle de venta";
+
+    var returnUrl = ViewBag.ReturnUrl as string
+        ?? Url.Action("Index", "HistorialVentas");
+}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between
+        align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold">Detalle de venta</h2>
+
+            <p class="text-muted mb-0">
+                Información de la venta N.° @Model.IdVenta
+            </p>
+        </div>
+
+        <a href="@returnUrl"
+           class="btn btn-outline-secondary">
+            Volver al historial
+        </a>
+
+    </div>
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-light">
+            <strong>Información general</strong>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <strong>Número de venta</strong>
+                    <p>@Model.IdVenta</p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>Número de boleta</strong>
+                    <p>@(Model.NumeroBoleta ?? "Sin boleta")</p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>Fecha de venta</strong>
+                    <p>
+                        @Model.FechaVenta.ToString("dd/MM/yyyy HH:mm")
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>Cliente</strong>
+                    <p>@Model.Cliente</p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>DNI</strong>
+                    <p>@(Model.Dni ?? "No registrado")</p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>Cajero</strong>
+                    <p>@Model.Cajero</p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>Tipo de atención</strong>
+                    <p>@Model.TipoAtencion</p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>Método de pago</strong>
+                    <p>@Model.MetodoPago</p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-light">
+            <strong>Productos vendidos</strong>
+        </div>
+
+        <div class="card-body">
+
+            @if (!Model.Detalles.Any())
+            {
+                <div class="alert alert-info mb-0">
+                    No hay productos registrados para esta venta.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Producto</th>
+                                <th>Tamaño</th>
+                                <th>Cantidad</th>
+                                <th>Precio unitario</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var detalle in Model.Detalles)
+                            {
+                                <tr>
+                                    <td>@detalle.Producto</td>
+
+                                    <td>
+                                        @(detalle.Tamanio ?? "No aplica")
+                                    </td>
+
+                                    <td>@detalle.Cantidad</td>
+
+                                    <td>
+                                        S/ @detalle.PrecioUnitario.ToString("N2")
+                                    </td>
+
+                                    <td>
+                                        S/ @detalle.Subtotal.ToString("N2")
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <div class="row justify-content-end">
+
+        <div class="col-md-5">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-light">
+                    <strong>Resumen de venta</strong>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal:</span>
+                        <span>
+                            S/ @Model.Subtotal.ToString("N2")
+                        </span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>IGV:</span>
+                        <span>
+                            S/ @Model.Igv.ToString("N2")
+                        </span>
+                    </div>
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between
+                        fw-bold fs-5">
+
+                        <span>Total:</span>
+
+                        <span class="text-danger">
+                            S/ @Model.Total.ToString("N2")
+                        </span>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -25,7 +25,11 @@
             <div class="card-body text-center">
                 <h2 class="h5">Historial de ventas</h2>
                 <p class="text-muted">Consultar ventas registradas.</p>
-                <button class="btn btn-secondary" disabled>Próximamente</button>
+                <a asp-controller="HistorialVentas"
+                   asp-action="Index"
+                   class="btn btn-primary">
+                    Ir al historial
+                </a>
             </div>
         </div>
     </div>
