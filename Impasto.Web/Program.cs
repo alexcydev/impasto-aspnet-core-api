@@ -38,6 +38,12 @@ builder.Services.AddHttpClient<IServicioProductos, ServicioProductos>(cliente =>
 })
 .AddHttpMessageHandler<ManejadorToken>();
 
+builder.Services.AddHttpClient<IServicioVentas, ServicioVentas>(cliente =>
+{
+    cliente.BaseAddress = new Uri(urlApi);
+})
+.AddHttpMessageHandler<ManejadorToken>();
+
 builder.Services.AddHttpClient<IServicioPromociones, ServicioPromociones>(cliente =>
 {
     cliente.BaseAddress = new Uri(urlApi);
